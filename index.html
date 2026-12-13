@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>শুভ ৮ম বিবাহবার্ষিকী ভাইয়া ও আপু ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;600&family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-1: #0c0517;
+      --bg-2: #220933;
+      --card-bg: rgba(255, 255, 255, 0.07);
+      --card-border: rgba(255, 255, 255, 0.16);
+      --primary: #ff5e8e;
+      --gold: #ffd166;
+      --mint: #4ade80;
+      --text-main: #ffffff;
+      --text-muted: #d8c8e8;
+      color-scheme: dark;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Hind Siliguri', sans-serif;
+      background: radial-gradient(circle at top right, #3b1054, var(--bg-2) 45%, var(--bg-1) 100%);
+      color: var(--text-main);
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    .glow {
+      position: fixed;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 94, 142, 0.25), transparent 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-1 { top: -60px; left: -60px; }
+    .glow-2 { bottom: -60px; right: -60px; background: radial-gradient(circle, rgba(255, 209, 102, 0.2), transparent 70%); }
+
+    #fx-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 15;
+    }
+
+    .floating-hearts {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .heart-particle {
+      position: absolute;
+      bottom: -30px;
+      font-size: 16px;
+      opacity: 0.45;
+      animation: riseUp linear infinite;
+    }
+
+    @keyframes riseUp {
+      0% { transform: translateY(0) scale(0.8); opacity: 0; }
+      20% { opacity: 0.55; }
+      100% { transform: translateY(-105vh) scale(1.2); opacity: 0; }
+    }
+
+    /* মিউজিক কন্ট্রোল বাটন */
+    .music-pill {
+      position: fixed;
+      top: 14px;
+      right: 14px;
+      z-index: 20;
+      background: rgba(15, 7, 26, 0.82);
+      border: 1px solid rgba(255, 209, 102, 0.45);
+      color: var(--gold);
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      backdrop-filter: blur(10px);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.45);
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      height: 12px;
+    }
+
+    .eq-bars span {
+      width: 2.5px;
+      background: var(--gold);
+      border-radius: 2px;
+      animation: eqBounce 0.8s ease-in-out infinite;
+    }
+
+    .eq-bars span:nth-child(1) { height: 6px; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 12px; animation-delay: 0.2s; }
+    .eq-bars span:nth-child(3) { height: 8px; animation-delay: 0.4s; }
+
+    .eq-paused span {
+      animation: none !important;
+      height: 4px !important;
+      opacity: 0.5;
+    }
+
+    @keyframes eqBounce {
+      0%, 100% { height: 4px; }
+      50% { height: 12px; }
+    }
+
+    .card {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      max-width: 440px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-radius: 28px;
+      padding: 28px 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+      text-align: center;
+    }
+
+    .tech-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: var(--gold);
+      background: rgba(255, 209, 102, 0.12);
+      border: 1px solid rgba(255, 209, 102, 0.3);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--mint);
+      box-shadow: 0 0 8px var(--mint);
+    }
+
+    .lock-icon {
+      font-size: 48px;
+      margin-bottom: 10px;
+      display: inline-block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    h1 {
+      font-size: 25px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .input-group {
+      text-align: left;
+      margin-bottom: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+
+    input[type="date"] {
+      width: 100%;
+      padding: 14px 16px;
+      font-size: 16px;
+      font-family: 'Fira Code', sans-serif;
+      color: #fff;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 14px;
+      outline: none;
+    }
+
+    input[type="date"]:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(255, 94, 142, 0.25);
+    }
+
+    .btn {
+      width: 100%;
+      padding: 14px 18px;
+      font-size: 16px;
+      font-weight: 600;
+      font-family: 'Hind Siliguri', sans-serif;
+      color: #fff;
+      background: linear-gradient(135deg, var(--primary), #ff8566);
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(255, 94, 142, 0.35);
+      transition: transform 0.18s ease;
+    }
+
+    .btn:active {
+      transform: scale(0.97);
+    }
+
+    .error-msg {
+      margin-top: 12px;
+      font-size: 14px;
+      color: #ff8fa3;
+      min-height: 22px;
+    }
+
+    .hint-text {
+      margin-top: 10px;
+      font-size: 13px;
+      color: rgba(216, 200, 232, 0.72);
+    }
+
+    .shake {
+      animation: shake 0.42s cubic-bezier(.36,.07,.19,.97) both;
+    }
+
+    @keyframes shake {
+      10%, 90% { transform: translateX(-3px); }
+      20%, 80% { transform: translateX(5px); }
+      30%, 50%, 70% { transform: translateX(-7px); }
+      40%, 60% { transform: translateX(7px); }
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .fade-in {
+      animation: popIn 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.92) translateY(16px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .couple-names {
+      font-size: 28px;
+      font-weight: 700;
+      background: linear-gradient(90deg, #fff, var(--gold), #ff8fa3);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 6px;
+    }
+
+    .milestone-pill {
+      display: inline-block;
+      font-size: 14px;
+      font-weight: 600;
+      color: #fff;
+      background: rgba(255, 94, 142, 0.24);
+      border: 1px solid rgba(255, 94, 142, 0.45);
+      padding: 4px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .message-box {
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 18px;
+      padding: 16px;
+      font-size: 15.5px;
+      line-height: 1.75;
+      color: #f5eefc;
+      margin-bottom: 16px;
+    }
+
+    /* লাইভ একসাথে কাটানো সময়ের কাউন্টার */
+    .time-header {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      letter-spacing: 0.3px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 9px;
+      margin-bottom: 12px;
+    }
+
+    .stat-item {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 14px;
+      padding: 11px 8px;
+    }
+
+    .stat-value {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--gold);
+      display: block;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .uptime-strip {
+      background: rgba(74, 222, 128, 0.08);
+      border: 1px solid rgba(74, 222, 128, 0.25);
+      border-radius: 12px;
+      padding: 8px 12px;
+      font-size: 12.5px;
+      color: #c8f7d8;
+      margin-bottom: 16px;
+    }
+
+    /* Relationship Changelog সেকশন */
+    .changelog-box {
+      text-align: left;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .changelog-title {
+      font-family: 'Fira Code', monospace;
+      font-size: 12px;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .log-item {
+      position: relative;
+      padding-left: 16px;
+      border-left: 2px solid rgba(255, 94, 142, 0.45);
+      margin-bottom: 11px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #ede2f7;
+    }
+
+    .log-item:last-child {
+      margin-bottom: 0;
+    }
+
+    .log-ver {
+      font-family: 'Fira Code', monospace;
+      font-size: 11.5px;
+      color: #ff8fa3;
+      font-weight: 600;
+      display: block;
+    }
+
+    .sender {
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    /* ইন্টারঅ্যাক্টিভ ট্রিট কুপন সেকশন */
+    .coupon-section {
+      background: linear-gradient(145deg, rgba(255, 209, 102, 0.14), rgba(255, 94, 142, 0.14));
+      border: 1.5px dashed rgba(255, 209, 102, 0.65);
+      border-radius: 20px;
+      padding: 18px 14px;
+      margin-bottom: 16px;
+    }
+
+    .coupon-header {
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      letter-spacing: 1px;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .coupon-title {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+    }
+
+    .coupon-desc {
+      font-size: 13.5px;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+      line-height: 1.55;
+    }
+
+    .treat-options {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .treat-btn {
+      background: rgba(15, 7, 26, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 12px 6px;
+      color: #fff;
+      font-family: 'Hind Siliguri', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .treat-btn:hover, .treat-btn:active {
+      border-color: var(--gold);
+      background: rgba(255, 209, 102, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .claimed-box {
+      background: rgba(15, 7, 26, 0.78);
+      border: 1px solid var(--mint);
+      border-radius: 14px;
+      padding: 14px;
+      margin-top: 6px;
+    }
+
+    .claimed-badge {
+      display: inline-block;
+      font-family: 'Fira Code', monospace;
+      font-size: 11px;
+      color: #0c0517;
+      background: var(--mint);
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .claimed-text {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 12px;
+      line-height: 1.55;
+    }
+
+    .whatsapp-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 12px 14px;
+      background: #25d366;
+      color: #081c0f;
+      font-weight: 700;
+      font-size: 14.5px;
+      border-radius: 12px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      box-shadow: none;
+      font-size: 14px;
+      padding: 11px 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-1"></div>
+  <div class="glow glow-2"></div>
+  <div class="floating-hearts" id="floating-hearts"></div>
+  <canvas id="fx-canvas"></canvas>
+
+  <!-- মিউজিক টগল বাটন -->
+  <button type="button" class="music-pill hidden" id="music-toggle-btn">
+    <div class="eq-bars" id="eq-bars">
+      <span></span><span></span><span></span>
+    </div>
+    <span id="music-label">রোমান্টিক পিয়ানো চলছে</span>
+  </button>
+
+  <!-- লক স্ক্রিন -->
+  <main class="card" id="lock-screen">
+    <div class="tech-badge">
+      <span class="dot"></span>
+      <span>ENCRYPTED_LOVE_v8.0</span>
+    </div>
+    <div class="lock-icon">🔐</div>
+    <h1>ছোট্ট একটি সারপ্রাইজ কার্ড</h1>
+    <p class="subtitle">ভেতরের শুভেচ্ছা বার্তা ও মিউজিক আনলক করতে আপনাদের বিয়ের তারিখটি দিন</p>
+
+    <form id="unlock-form">
+      <div class="input-group">
+        <label for="wedding-date-input">বিয়ের তারিখ সিলেক্ট করুন:</label>
+        <input type="date" id="wedding-date-input" required />
+      </div>
+      <button type="submit" class="btn">কার্ডটি আনলক করুন ✨</button>
+    </form>
+
+    <div class="error-msg" id="error-msg"></div>
+    <p class="hint-text" id="hint-text"></p>
+  </main>
+
+  <!-- আনলক হওয়া মেইন কার্ড -->
+  <section class="card hidden" id="celebration-screen">
+    <div class="tech-badge">
+      <span class="dot"></span>
+      <span id="version-badge">LOVE_OS v8.0.0 • STABLE</span>
+    </div>
+
+    <div style="font-size: 40px; margin-bottom: 4px;">🥂❤️</div>
+    <div class="couple-names" id="couple-names"></div>
+    <div class="milestone-pill" id="milestone-pill">শুভ ৮ম বিবাহবার্ষিকী! ✨</div>
+
+    <div class="message-box" id="wish-message"></div>
+
+    <div class="time-header">⏳ একসাথে পথচলার লাইভ হিসাব</div>
+    <div class="stats-grid">
+      <div class="stat-item">
+        <span class="stat-value" id="days-count">২,৯২২</span>
+        <span class="stat-label">দিন একসাথে</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="hours-count">৭০,১২৮</span>
+        <span class="stat-label">ঘণ্টা একসাথে</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="minutes-count">৪২,০৭,৬৮০</span>
+        <span class="stat-label">মিনিট একসাথে</span>
+      </div>
+      <div class="stat-item">
+        <span class="stat-value" id="seconds-count">২৫,২৪,৬০,৮০০</span>
+        <span class="stat-label">সেকেন্ড একসাথে</span>
+      </div>
+    </div>
+
+    <div class="uptime-strip">
+      💚 ভালোবাসার Uptime: <strong>৯৯.৯৯%</strong> &nbsp;•&nbsp; Merge Conflict: <strong>০ টি</strong>
+    </div>
+
+    <!-- Relationship Changelog -->
+    <div class="changelog-box">
+      <div class="changelog-title">
+        <span>📋 RELATIONSHIP_CHANGELOG</span>
+        <span>2018–2026</span>
+      </div>
+      <div class="log-item">
+        <span class="log-ver">v1.0.0 • ১৪ ডিসেম্বর, ২০১৮</span>
+        একসাথে নতুন জীবনের পথচলা শুরু 💍
+      </div>
+      <div class="log-item">
+        <span class="log-ver">v8.0.0 • আজকের রিলিজ</span>
+        ভালোবাসার সফল ৮ বছর পূর্ণ! সামনের দিনগুলোর জন্য অফুরন্ত শুভকামনা 🚀
+      </div>
+    </div>
+
+    <div class="sender" id="sender-name"></div>
+
+    <!-- ইন্টারঅ্যাক্টিভ ট্রিট কুপন -->
+    <div class="coupon-section">
+      <div class="coupon-header">🎟️ OFFICIAL TREAT VOUCHER • #TOUFIK-08</div>
+      <div class="coupon-title">এবার আসল কথা—ট্রিট চাই! 😋</div>
+      <p class="coupon-desc">এত যত্ন করে কোড লিখে উইশ করলাম! নিচ থেকে যেকোনো একটি অপশন বেছে নিয়ে ট্রিট কনফার্ম করুন:</p>
+
+      <div class="treat-options" id="treat-options">
+        <button type="button" class="treat-btn" data-treat="🍕 পিৎজা">🍕 পিৎজা</button>
+        <button type="button" class="treat-btn" data-treat="🍛 কাচ্চী">🍛 কাচ্চী</button>
+        <button type="button" class="treat-btn" data-treat="🍽️ বাফেট">🍽️ বাফেট</button>
+      </div>
+
+      <div class="claimed-box hidden" id="claimed-box">
+        <div class="claimed-badge">COUPON VERIFIED ✅</div>
+        <div class="claimed-text" id="claimed-text"></div>
+        <a href="#" target="_blank" rel="noopener" class="whatsapp-btn" id="whatsapp-confirm-btn">
+          হোয়াটসঅ্যাপে তৌফিককে কনফার্ম করুন 📲
+        </a>
+      </div>
+    </div>
+
+    <button type="button" class="btn btn-secondary" id="celebrate-again-btn">
+      আবার আতশবাজি ও কনফেত্তি ওড়ান 🎆
+    </button>
+  </section>
+
+  <script>
+    const CONFIG = {
+      coupleNames: "ভাইয়া এবং আপু",
+      weddingDate: "2018-12-14",
+      hint: "হিন্ট: আপনাদের জীবনের সবচেয়ে সুন্দর দিনটি (১৪ ডিসেম্বর, ২০১৮)",
+      message: "দেখতে দেখতে ভালোবাসা, বিশ্বাস আর একসাথে পথচলার আটটি বছর পূর্ণ হলো। জীবনের সব হাসি-আনন্দ কিংবা ব্যস্ততার মাঝেও আপনাদের এই সুন্দর জুটি যেন আজীবন এমনই প্রাণবন্ত আর অটুট থাকে—মন থেকে এই দোয়া ও ভালোবাসা রইল। শুভ বিবাহবার্ষিকী!",
+      senderName: "— আপনাদের স্নেহের তৌফিক",
+      whatsappNumber: "8801883395128"
+    };
+
+    const toBanglaDigits = (num) => {
+      const bnDigits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+      return String(num).replace(/\d/g, (d) => bnDigits[d]);
+    };
+
+    document.getElementById('hint-text').textContent = CONFIG.hint;
+    document.getElementById('couple-names').textContent = CONFIG.coupleNames;
+    document.getElementById('wish-message').textContent = CONFIG.message;
+    document.getElementById('sender-name').textContent = CONFIG.senderName;
+
+    // লাইভ দিন, ঘণ্টা, মিনিট ও সেকেন্ড হিসাব
+    const [wy, wm, wd] = CONFIG.weddingDate.split('-').map(Number);
+    const weddingStart = new Date(wy, wm - 1, wd, 0, 0, 0);
+
+    function updateLiveStats() {
+      const now = new Date();
+      const diffMs = Math.max(0, now - weddingStart);
+
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const totalMinutes = Math.floor(totalSeconds / 60);
+      const totalHours = Math.floor(totalMinutes / 60);
+      const totalDays = Math.floor(totalHours / 24);
+      const years = Math.max(1, Math.round(totalDays / 365.25));
+
+      document.getElementById('days-count').textContent = toBanglaDigits(totalDays.toLocaleString('en-US'));
+      document.getElementById('hours-count').textContent = toBanglaDigits(totalHours.toLocaleString('en-US'));
+      document.getElementById('minutes-count').textContent = toBanglaDigits(totalMinutes.toLocaleString('en-US'));
+      document.getElementById('seconds-count').textContent = toBanglaDigits(totalSeconds.toLocaleString('en-US'));
+
+      document.getElementById('milestone-pill').textContent = `শুভ ${toBanglaDigits(years)}ম বিবাহবার্ষিকী! ✨`;
+      document.getElementById('version-badge').textContent = `LOVE_OS v${years}.0.0 • STABLE`;
+    }
+    updateLiveStats();
+    setInterval(updateLiveStats, 1000);
+
+    // ব্যাকগ্রাউন্ড ভাসমান লাভ
+    const heartsContainer = document.getElementById('floating-hearts');
+    const heartSymbols = ['❤️', '💖', '✨', '💕'];
+    for (let i = 0; i < 14; i++) {
+      const span = document.createElement('span');
+      span.className = 'heart-particle';
+      span.textContent = heartSymbols[i % heartSymbols.length];
+      span.style.left = `${Math.random() * 100}%`;
+      span.style.animationDuration = `${8 + Math.random() * 7}s`;
+      span.style.animationDelay = `${Math.random() * 5}s`;
+      heartsContainer.appendChild(span);
+    }
+
+    // =========================================================
+    // রোমান্টিক পিয়ানো ও স্ট্রিংস মিউজিক সিন্থেসাইজার
+    // =========================================================
+    const musicToggleBtn = document.getElementById('music-toggle-btn');
+    const eqBars = document.getElementById('eq-bars');
+    const musicLabel = document.getElementById('music-label');
+
+    let isMusicPlaying = false;
+    let audioCtx = null;
+    let masterBus = null;
+    let loopTimer = null;
+    let stepIndex = 0;
+
+    const N = {
+      C3: 130.81, F3: 174.61, G3: 196.00, A3: 220.00, B3: 246.94,
+      C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+      C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99
+    };
+
+    const romanticSequence = [
+      { p: N.E5, pad: [N.A3, N.C4, N.E4] }, { p: N.A4 }, { p: N.C5 }, { p: N.E5 },
+      { p: N.D5 }, { p: N.C5 }, { p: N.B4 }, { p: N.C5 },
+      { p: N.A4 }, { p: N.E4 }, { p: N.A4 }, { p: N.B4 },
+      { p: N.C5 }, { p: N.B4 }, { p: N.A4 }, { p: N.G4 },
+
+      { p: N.A4, pad: [N.F3, N.A3, N.C4] }, { p: N.F4 }, { p: N.A4 }, { p: N.C5 },
+      { p: N.E5 }, { p: N.D5 }, { p: N.C5 }, { p: N.A4 },
+      { p: N.G4 }, { p: N.F4 }, { p: N.A4 }, { p: N.C5 },
+      { p: N.D5 }, { p: N.C5 }, { p: N.A4 }, { p: N.G4 },
+
+      { p: N.G4, pad: [N.C3, N.E4, N.G4] }, { p: N.E4 }, { p: N.G4 }, { p: N.C5 },
+      { p: N.D5 }, { p: N.E5 }, { p: N.G5 }, { p: N.E5 },
+      { p: N.D5 }, { p: N.C5 }, { p: N.B4 }, { p: N.C5 },
+      { p: N.E5 }, { p: N.D5 }, { p: N.C5 }, { p: N.B4 },
+
+      { p: N.B4, pad: [N.G3, N.B3, N.D4] }, { p: N.G4 }, { p: N.B4 }, { p: N.D5 },
+      { p: N.C5 }, { p: N.B4 }, { p: N.A4 }, { p: N.G4 },
+      { p: N.A4 }, { p: N.B4 }, { p: N.D5 }, { p: N.B4 },
+      { p: N.A4 }, { p: N.G4 }, { p: N.E4 }, { p: N.G4 }
+    ];
+
+    function initAudioEngine() {
+      if (audioCtx) return;
+      const AudioContext = window.AudioContext || window.webkitAudioContext;
+      audioCtx = new AudioContext();
+
+      masterBus = audioCtx.createGain();
+      masterBus.gain.value = 0.85;
+
+      const delay = audioCtx.createDelay();
+      delay.delayTime.value = 0.34;
+      const feedback = audioCtx.createGain();
+      feedback.gain.value = 0.32;
+      const wetFilter = audioCtx.createBiquadFilter();
+      wetFilter.type = 'lowpass';
+      wetFilter.frequency.value = 1800;
+
+      delay.connect(wetFilter);
+      wetFilter.connect(feedback);
+      feedback.connect(delay);
+
+      masterBus.connect(audioCtx.destination);
+      masterBus.connect(delay);
+      wetFilter.connect(audioCtx.destination);
+    }
+
+    function playAcousticPianoNote(freq) {
+      if (!audioCtx || !isMusicPlaying) return;
+      const now = audioCtx.currentTime;
+
+      const oscMain = audioCtx.createOscillator();
+      const oscHarm = audioCtx.createOscillator();
+      const noteGain = audioCtx.createGain();
+
+      oscMain.type = 'triangle';
+      oscMain.frequency.setValueAtTime(freq, now);
+
+      oscHarm.type = 'sine';
+      oscHarm.frequency.setValueAtTime(freq * 2, now);
+
+      const harmGain = audioCtx.createGain();
+      harmGain.gain.value = 0.14;
+
+      noteGain.gain.setValueAtTime(0.0001, now);
+      noteGain.gain.linearRampToValueAtTime(0.11, now + 0.03);
+      noteGain.gain.exponentialRampToValueAtTime(0.0001, now + 2.1);
+
+      oscMain.connect(noteGain);
+      oscHarm.connect(harmGain);
+      harmGain.connect(noteGain);
+      noteGain.connect(masterBus);
+
+      oscMain.start(now);
+      oscHarm.start(now);
+      oscMain.stop(now + 2.15);
+      oscHarm.stop(now + 2.15);
+    }
+
+    function playWarmStringPad(chordFreqs) {
+      if (!audioCtx || !isMusicPlaying) return;
+      const now = audioCtx.currentTime;
+
+      const padFilter = audioCtx.createBiquadFilter();
+      padFilter.type = 'lowpass';
+      padFilter.frequency.setValueAtTime(520, now);
+
+      const padGain = audioCtx.createGain();
+      padGain.gain.setValueAtTime(0.0001, now);
+      padGain.gain.linearRampToValueAtTime(0.055, now + 1.1);
+      padGain.gain.linearRampToValueAtTime(0.035, now + 3.6);
+      padGain.gain.exponentialRampToValueAtTime(0.0001, now + 4.8);
+
+      padFilter.connect(padGain);
+      padGain.connect(masterBus);
+
+      chordFreqs.forEach((freq) => {
+        const osc = audioCtx.createOscillator();
+        osc.type = 'sawtooth';
+        osc.frequency.setValueAtTime(freq, now);
+        osc.connect(padFilter);
+        osc.start(now);
+        osc.stop(now + 4.9);
+      });
+    }
+
+    function startRomanticMusic() {
+      initAudioEngine();
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      isMusicPlaying = true;
+      musicToggleBtn.classList.remove('hidden');
+      updateMusicUI();
+
+      clearInterval(loopTimer);
+      const triggerStep = () => {
+        if (!isMusicPlaying) return;
+        const step = romanticSequence[stepIndex % romanticSequence.length];
+        if (step.pad) playWarmStringPad(step.pad);
+        if (step.p) playAcousticPianoNote(step.p);
+        stepIndex++;
+      };
+
+      triggerStep();
+      loopTimer = setInterval(triggerStep, 290);
+    }
+
+    function updateMusicUI() {
+      if (isMusicPlaying) {
+        eqBars.classList.remove('eq-paused');
+        musicLabel.textContent = 'রোমান্টিক পিয়ানো চলছে';
+      } else {
+        eqBars.classList.add('eq-paused');
+        musicLabel.textContent = 'মিউজিক বন্ধ';
+      }
+    }
+
+    musicToggleBtn.addEventListener('click', () => {
+      isMusicPlaying = !isMusicPlaying;
+      updateMusicUI();
+      if (isMusicPlaying && audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    });
+
+    // =========================================================
+    // কনফেত্তি ও আতশবাজি অ্যানিমেশন
+    // =========================================================
+    const canvas = document.getElementById('fx-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchCelebrationFX() {
+      const colors = ['#ff5e8e', '#ffd166', '#4ade80', '#60a5fa', '#f472b6', '#ffffff'];
+      for (let i = 0; i < 120; i++) {
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height * 0.52,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.85) * 15,
+          size: Math.random() * 7 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rotation: Math.random() * 360,
+          vRot: (Math.random() - 0.5) * 10,
+          gravity: 0.25,
+          alpha: 1,
+          isFirework: false
+        });
+      }
+      [0.28, 0.72].forEach((ratio) => {
+        const fxX = canvas.width * ratio;
+        const fxY = canvas.height * 0.26;
+        const fwColor = colors[Math.floor(Math.random() * colors.length)];
+        for (let i = 0; i < 45; i++) {
+          const angle = (Math.PI * 2 * i) / 45;
+          const speed = 2 + Math.random() * 4.5;
+          particles.push({
+            x: fxX,
+            y: fxY,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            size: 3.5,
+            color: fwColor,
+            rotation: 0,
+            vRot: 0,
+            gravity: 0.08,
+            alpha: 1,
+            isFirework: true
+          });
+        }
+      });
+    }
+
+    function animateFX() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles = particles.filter((p) => p.alpha > 0.02);
+
+      for (const p of particles) {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.985;
+        p.rotation += p.vRot;
+        p.alpha -= p.isFirework ? 0.014 : 0.008;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.alpha);
+        ctx.translate(p.x, p.y);
+        if (p.isFirework) {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.fill();
+        } else {
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+        }
+        ctx.restore();
+      }
+      requestAnimationFrame(animateFX);
+    }
+    animateFX();
+
+    // =========================================================
+    // আনলক ও ট্রিট কুপন লজিক
+    // =========================================================
+    const form = document.getElementById('unlock-form');
+    const dateInput = document.getElementById('wedding-date-input');
+    const errorMsg = document.getElementById('error-msg');
+    const lockScreen = document.getElementById('lock-screen');
+    const celebrationScreen = document.getElementById('celebration-screen');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (dateInput.value === CONFIG.weddingDate) {
+        errorMsg.textContent = '';
+        lockScreen.classList.add('hidden');
+        celebrationScreen.classList.remove('hidden');
+        celebrationScreen.classList.add('fade-in');
+        startRomanticMusic();
+        launchCelebrationFX();
+        setTimeout(launchCelebrationFX, 550);
+      } else {
+        errorMsg.textContent = 'উহু! তারিখটা মিলল না। আরেকবার একটু মনে করে দেখুন তো! 😉';
+        lockScreen.classList.remove('shake');
+        void lockScreen.offsetWidth;
+        lockScreen.classList.add('shake');
+      }
+    });
+
+    document.getElementById('celebrate-again-btn').addEventListener('click', launchCelebrationFX);
+
+    const treatButtons = document.querySelectorAll('.treat-btn');
+    const treatOptionsBox = document.getElementById('treat-options');
+    const claimedBox = document.getElementById('claimed-box');
+    const claimedText = document.getElementById('claimed-text');
+    const whatsappBtn = document.getElementById('whatsapp-confirm-btn');
+
+    treatButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const chosenTreat = btn.getAttribute('data-treat');
+        treatOptionsBox.classList.add('hidden');
+        claimedBox.classList.remove('hidden');
+        claimedBox.classList.add('fade-in');
+
+        claimedText.textContent = `দারুণ! আপনারা "${chosenTreat}" সিলেক্ট করেছেন। এবার নিচের বাটনে চাপ দিয়ে হোয়াটসঅ্যাপে আমাকে কনফার্ম করে দিন!`;
+
+        const waMessage = `এই নাও তৌফিক, আমাদের ৮ম বিবাহবার্ষিকীর স্পেশাল কার্ডটা দেখেছি—খুব সুন্দর হয়েছে! তোমার ট্রিট কনফার্ম করলাম: ${chosenTreat} 🎉`;
+        const phonePrefix = CONFIG.whatsappNumber.replace(/\D/g, '');
+        whatsappBtn.href = `https://wa.me/${phonePrefix}?text=${encodeURIComponent(waMessage)}`;
+
+        launchCelebrationFX();
+      });
+    });
+  </script>
+</body>
+</html>
